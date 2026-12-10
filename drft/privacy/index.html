@@ -25,12 +25,35 @@
       </header>
 
       <article class="legal">
-        <span class="eyebrow">DRFT · Privacy</span>
         <h1>Privacy Policy</h1>
-        <p class="updated">LAST UPDATED: 2026-12-09</p>
+        <p class="updated">DRFT · Last updated <time datetime="2026-12-09">December 9, 2026</time></p>
+        <nav class="legalToc" aria-labelledby="tocTitle">
+          <h2 id="tocTitle">On this page</h2>
+          <ol>
+            <li><a href="#section-1">1. The short version</a></li>
+            <li><a href="#section-2">2. No-account, no-server architecture</a></li>
+            <li><a href="#section-3">3. Audio capture &amp; microphone access</a></li>
+            <li><a href="#section-4">4. Wake word detection</a></li>
+            <li><a href="#section-5">5. AI summaries</a></li>
+            <li><a href="#section-6">6. Data stored on your device</a></li>
+            <li><a href="#section-6a">6a. The App Store privacy label</a></li>
+            <li><a href="#section-7">7. Notifications</a></li>
+            <li><a href="#section-8">8. iCloud sync (DRFT+)</a></li>
+            <li><a href="#section-9">9. Feedback submissions</a></li>
+            <li><a href="#section-10">10. Analytics</a></li>
+            <li><a href="#section-11">11. Advertising</a></li>
+            <li><a href="#section-12">12. Third-party services</a></li>
+            <li><a href="#section-13">13. Children's privacy</a></li>
+            <li><a href="#section-14">14. Your rights</a></li>
+            <li><a href="#section-15">15. Data retention</a></li>
+            <li><a href="#section-16">16. Security</a></li>
+            <li><a href="#section-17">17. Changes to this policy</a></li>
+            <li><a href="#section-18">18. Contact</a></li>
+          </ol>
+        </nav>
         <div class="legalBody">
 
-          <section>
+          <section id="section-1">
             <h2>
               1. The short version
             </h2>
@@ -60,7 +83,7 @@
               </ul>
             </div>
           </section>
-          <section>
+          <section id="section-2">
             <h2>
               2. No-account, no-server architecture
             </h2>
@@ -71,7 +94,7 @@
               We operate no server that receives your data. The current version of the app contains no HTTP client at all: it communicates with Apple's iCloud and App Store services, and it opens external links (the feedback form, these legal pages, the App Store review page) in your browser when you tap them. Notifications are delivered entirely on-device; see <a href="#section-7">section 7</a>.
             </p>
           </section>
-          <section id="section-2">
+          <section id="section-3">
             <h2>
               3. Audio capture &amp; microphone access
             </h2>
@@ -90,7 +113,7 @@
               On both platforms, audio is processed in real time by Apple's on-device <code>SpeechAnalyzer</code> framework and is <strong>immediately discarded</strong>. Audio is never recorded to disk, never uploaded to any server, and never retained after processing.
             </p>
           </section>
-          <section>
+          <section id="section-4">
             <h2>
               4. Wake word detection
             </h2>
@@ -160,7 +183,7 @@
               <strong>iCloud Key-Value Storage.</strong> From version 2.1.0, DRFT keeps no copy of the first and last name you enter during onboarding: it uses the name on your device to seed your first wake words (when you have none yet), which are then stored like any other wake word. Versions before 2.1.0 also stored the name in Apple's iCloud Key-Value Storage, under the keys <code>drft.firstName</code> and <code>drft.lastName</code>, where it synced across your own devices and persisted across app deletion per Apple's <code>NSUbiquitousKeyValueStore</code> semantics. DRFT 2.1.0 and later erase that copy every time the app launches, and <strong>Settings &rarr; RESET ALL DATA</strong> erases it too.
             </p>
           </section>
-          <section>
+          <section id="section-6a">
             <h2>
               6a. The App Store privacy label
             </h2>
@@ -208,7 +231,7 @@
               <strong>Local sync cache.</strong> So that your edits reach iCloud as updates rather than new copies, DRFT keeps a small cache on each syncing device of every synced record's CloudKit system fields (such as its record ID and change tag), never the record's field values such as the transcript window or summary. Versions before 2.1.0 cached whole records, transcript window and summary included (version 1.0.5 kept them in the app's preferences); DRFT 2.1.0 and later convert any such copy to system fields only and then delete it, starting at the first launch after the update, whether or not you still have DRFT+. <strong>RESET ALL DATA</strong> deletes the cache entirely.
             </p>
           </section>
-          <section>
+          <section id="section-9">
             <h2>
               9. Feedback submissions
             </h2>
@@ -216,7 +239,7 @@
               When you tap <strong>Feedback</strong> in Settings (or <strong>Report Inaccurate Summary</strong> on a moment's page), DRFT opens a web feedback form hosted by <strong>Tally</strong> (<a href="https://tally.so" target="_blank" rel="noopener">tally.so</a>) in your browser. What you submit goes to Tally and is governed by <a href="https://tally.so/help/privacy-policy" target="_blank" rel="noopener">Tally's privacy policy</a>; DRFT does not pre-fill your name or any personal data into the form &mdash; only what you choose to type is included. We review submissions to respond to you and improve DRFT. For privacy or legal questions, you can also email us directly (see Contact below).
             </p>
           </section>
-          <section>
+          <section id="section-10">
             <h2>
               10. Analytics
             </h2>
@@ -227,7 +250,7 @@
               <strong>App.</strong> DRFT does not use third-party product analytics SDKs. There is no Firebase, Mixpanel, Amplitude, Segment, PostHog, or equivalent in the iPhone or Mac app. We receive no detection counts or session activity. Word catch counts stay local on Free and sync only to your private iCloud database with DRFT+, as described in <a href="#section-8">section 8</a>.
             </p>
           </section>
-          <section>
+          <section id="section-11">
             <h2>
               11. Advertising
             </h2>
@@ -238,7 +261,7 @@
               An earlier version of the iPhone free tier showed ads served by Google Mobile Ads; advertising has since been removed from the app entirely.
             </p>
           </section>
-          <section>
+          <section id="section-12">
             <h2>
               12. Third-party services
             </h2>
@@ -266,7 +289,7 @@
               We do not sell, rent, or share your personal data with any third party for their own marketing purposes.
             </p>
           </section>
-          <section>
+          <section id="section-13">
             <h2>
               13. Children's privacy
             </h2>
@@ -277,7 +300,7 @@
               <strong>Age verification.</strong> DRFT does not use Apple's Declared Age Range API or any other age-assurance mechanism: no age range is requested, stored, or transmitted, and the corresponding Apple Developer entitlement is not enabled. If that changes, this policy will be updated first.
             </p>
           </section>
-          <section>
+          <section id="section-14">
             <h2>
               14. Your rights
             </h2>
@@ -307,7 +330,7 @@
               <strong>CCPA / CPRA (California residents).</strong> We do not sell or share personal information. DRFT serves no ads and uses no advertising identifiers or cross-context behavioral advertising. California residents have the right to know what personal information is collected, to delete it, to correct it, to limit use of sensitive PI, and to non-discrimination for exercising these rights. Categories of PI involved: name (entered during onboarding and used on your device; kept in iCloud Key-Value Storage only by versions before 2.1.0); saved content and per-installation word catch counts stored on your device and, with DRFT+, in your private iCloud database; purchase entitlement state; and, for App Store builds older than 2.0 only, identifiers (the opaque iCloud user record ID sent with cloud summary requests for rate limiting).
             </p>
           </section>
-          <section>
+          <section id="section-15">
             <h2>
               15. Data retention
             </h2>
@@ -318,7 +341,7 @@
               We retain no personal data, because we operate no server that receives any. Feedback you submit through the Tally form is retained by Tally and reviewed by us only as long as needed to respond and improve DRFT. The legacy summary Worker, used only by App Store builds older than 2.0 and shut down on 2026-09-06, did not log or store transcript text or summary content, and the identifier sent with such a request was hashed into a temporary rate-limit key that was not persisted.
             </p>
           </section>
-          <section>
+          <section id="section-16">
             <h2>
               16. Security
             </h2>
@@ -326,7 +349,7 @@
               On-device data is protected by iOS/macOS system encryption and your device passcode. Speech recognition and summarization run locally in sandboxed system frameworks &mdash; audio never leaves the device. Any network communication (iCloud, the App Store, and links you open) uses HTTPS/TLS.
             </p>
           </section>
-          <section>
+          <section id="section-17">
             <h2>
               17. Changes to this policy
             </h2>
@@ -334,7 +357,7 @@
               We may update this Privacy Policy from time to time. The &ldquo;Last Updated&rdquo; date at the top reflects the most recent revision. <strong>Material changes will be communicated through the App or this page at least 30 days before taking effect.</strong>
             </p>
           </section>
-          <section>
+          <section id="section-18">
             <h2>
               18. Contact
             </h2>

@@ -3,7 +3,9 @@
    stack, semibold headlines with tight negative tracking, neutral ink/paper
    neutral palette, pill + chevron-link buttons, and full-bleed alternating
    light/grey sections. Tokens cross-referenced against Apple's live production
-   CSS. No motion: no entrance animations, transitions, or smooth scroll.
+   CSS. Motion is restrained: short state transitions on controls, and one
+   authored moment — the DRFT iPhone rises into place as it scrolls into view
+   (scroll-driven, skipped under reduced motion). No smooth scroll.
    Single file, no build step — also serves the /drft legal pages. */
 
 :root {
@@ -21,7 +23,7 @@
   /* Accent / links */
   --link: #0066cc;
   --cta: #0071e3;
-  --cta-hover: #0077ed;
+  --cta-hover: #0068d1;    /* darker on hover keeps white text ≥4.5:1 (Apple's lighter #0077ed is 4.3:1) */
 
   /* Layout */
   --maxw: 980px;
@@ -49,6 +51,8 @@ body {
   letter-spacing: -0.022em;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+  accent-color: var(--cta);
+  caret-color: var(--cta);
   /* overflow-x: clip guards against any element bleeding past the viewport;
      clip (not hidden) does NOT create a scroll container, so the sticky header
      still pins to the viewport. */
@@ -142,8 +146,14 @@ a {
   color: var(--ink);
 }
 
-/* Scroll-spy active section — cf. Apple product sub-nav underline */
-.headerNav a:not(.navPill).active {
+.headerNav a {
+  transition: color 0.2s ease;
+}
+
+/* Scroll-spy active section (home) / current page (legal) — cf. Apple
+   product sub-nav underline */
+.headerNav a:not(.navPill).active,
+.headerNav a[aria-current="page"] {
   color: var(--ink);
   text-decoration: underline;
   text-underline-offset: 6px;
@@ -169,6 +179,11 @@ a {
   letter-spacing: -0.01em;
   padding: 12px 22px;
   border-radius: var(--radius-pill);
+}
+
+.btnFill,
+.navPill {
+  transition: background-color 0.2s ease, opacity 0.2s ease;
 }
 
 .btnFill:hover,
@@ -293,8 +308,11 @@ h1 {
   max-width: 720px;
 }
 
+/* App Store-style lockup: the icon introduces the product, the device below
+   shows it */
+
 .showcaseIcon {
-  width: clamp(160px, 26vw, 280px);
+  width: clamp(96px, 11vw, 128px);
   height: auto;
   aspect-ratio: 1;
   border-radius: 22.5%;
@@ -331,6 +349,62 @@ h1 {
   align-items: center;
   gap: 16px;
   margin-top: 4px;
+}
+
+/* The product itself: drft-home.png composited into the iPhone frame. The
+   frame's transparent screen cutout sits at 44,39 → 808,1701 of 852×1740;
+   the screenshot (736×1600) shares its 0.46 aspect, so it fills exactly. */
+.device {
+  position: relative;
+  width: clamp(230px, 28vw, 330px);
+  aspect-ratio: 852 / 1740;
+  margin-top: clamp(0px, 1.5vw, 16px);
+  filter: drop-shadow(0 30px 36px rgba(0, 0, 0, 0.14))
+    drop-shadow(0 6px 10px rgba(0, 0, 0, 0.08));
+}
+
+.deviceScreen,
+.deviceFrame {
+  position: absolute;
+  display: block;
+}
+
+.deviceScreen {
+  left: 5.164%;
+  top: 2.241%;
+  width: 89.671%;
+  height: 95.517%;
+  object-fit: cover;
+  border-radius: 13% / 6%;
+  background: #000;
+}
+
+.deviceFrame {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* The one authored moment: the phone lifts and settles as it scrolls into
+   view. Visible by default — browsers without scroll timelines, and anyone
+   who prefers reduced motion, just see it in place. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .device {
+      animation: deviceRise both cubic-bezier(0.16, 1, 0.3, 1);
+      animation-timeline: view();
+      animation-range: entry 0% cover 40%;
+    }
+  }
+}
+
+@keyframes deviceRise {
+  from {
+    transform: translateY(12%) scale(0.94);
+  }
+  to {
+    transform: none;
+  }
 }
 
 /* Terms · Privacy · Support — centered row beneath the Download CTA */
@@ -400,6 +474,7 @@ h1 {
   font-weight: 400;
   color: var(--secondary);
   white-space: nowrap;
+  font-variant-numeric: tabular-nums;
 }
 
 .xpCompany {
@@ -649,6 +724,38 @@ h1 {
   padding: 1px 6px;
 }
 
+/* "On this page" — section index for the long documents. Two columns on
+   wide screens; the numbers are the documents' own section numbers. */
+.legalToc {
+  margin: 0 0 8px;
+  padding: 20px 24px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius);
+}
+
+.legalToc h2 {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin: 0 0 10px;
+}
+
+.legalToc ol {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  columns: 2 220px;
+  column-gap: 32px;
+}
+
+.legal .legalToc li {
+  font-size: 15px;
+  margin: 0;
+  padding: 3px 0;
+  break-inside: avoid;
+  font-variant-numeric: tabular-nums;
+}
+
 .legalCard {
   background: var(--bg-alt);
   border: 1px solid var(--hairline);
@@ -821,6 +928,10 @@ h1 {
   /* Elevation reads via deeper shadow on black, not a faint blur */
   .photoFrame {
     box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+  }
+
+  .device {
+    filter: drop-shadow(0 30px 40px rgba(0, 0, 0, 0.6));
   }
 
   .showcaseIcon {
