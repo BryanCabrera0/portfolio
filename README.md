@@ -14,7 +14,9 @@ script.js     Nav scroll-spy (works without JS)
 404.html      Not-found page
 assets/       Photos and app assets
 drft/         DRFT legal pages: privacy/, terms/, support/
-vercel.json   Clean URLs + asset caching
+privacy/      Redirect to /drft/privacy/ (same for terms/, support/)
+CNAME         Custom domain for GitHub Pages
+.nojekyll     Serve files as-is, no Jekyll build
 ```
 
 ## Develop
@@ -25,6 +27,8 @@ python3 -m http.server 8000
 
 ## Deploy
 
-```bash
-npx vercel
-```
+Hosted on GitHub Pages at https://bryancabrera.xyz, served from the root
+of `main`. Pushing to `main` deploys.
+
+App Store Connect links to `/drft/privacy`, `/drft/terms` and
+`/drft/support`: keep those paths working.
