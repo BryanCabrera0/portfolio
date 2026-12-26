@@ -1,6 +1,6 @@
 # portfolio
 
-Personal portfolio site for Bryan Cabrera — iOS & macOS engineer in Miami, FL.
+Personal portfolio site for Bryan Cabrera, software engineer in Miami, FL.
 Also hosts app legal pages (privacy, terms, support), one folder per app.
 
 Static HTML/CSS/JS, no build step.
